@@ -2,6 +2,7 @@
 const { defineConfig, devices } = require('@playwright/test');
 
 const isCI = !!process.env.CI;
+const authFile = 'playwright/.auth/user.json';
 
 module.exports = defineConfig({
   testDir: './tests',
@@ -22,7 +23,16 @@ module.exports = defineConfig({
     video: 'retain-on-failure',
   },
   projects: [
-    { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
-    { name: 'chrome', use: { ...devices['Desktop Chrome'], channel: 'chrome' } },
+    { name: 'setup', testMatch: /.*\.setup\.js/ },
+    {
+      name: 'chromium',
+      use: { ...devices['Desktop Chrome'], storageState: authFile },
+      dependencies: ['setup'],
+    },
+    {
+      name: 'chrome',
+      use: { ...devices['Desktop Chrome'], channel: 'chrome', storageState: authFile },
+      dependencies: ['setup'],
+    },
   ],
 });

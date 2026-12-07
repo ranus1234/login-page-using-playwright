@@ -1,7 +1,6 @@
 const base = require('@playwright/test');
 const { LoginPage } = require('../pages/LoginPage');
 const { InventoryPage } = require('../pages/InventoryPage');
-const { credentials } = require('../config/env');
 
 const test = base.test.extend({
   loginPage: async ({ page }, use) => {
@@ -14,9 +13,9 @@ const test = base.test.extend({
     await use(new InventoryPage(page));
   },
 
-  // Page object for an already-authenticated session.
-  authenticatedInventory: async ({ loginPage, inventoryPage, page }, use) => {
-    await loginPage.login(credentials.username, credentials.password);
+  // Already logged in: the session comes from storageState (see tests/auth.setup.js).
+  authenticatedInventory: async ({ page, inventoryPage }, use) => {
+    await page.goto('/inventory.html');
     await base.expect(page).toHaveURL(/inventory\.html/);
     await use(inventoryPage);
   },

@@ -2,6 +2,9 @@ const { test, expect } = require('../fixtures');
 const { credentials, searchTitle, missingTitle } = require('../config/env');
 
 test.describe('Login', () => {
+  // Login tests need a logged-out browser, so drop the shared session.
+  test.use({ storageState: { cookies: [], origins: [] } });
+
   test('logs in successfully', async ({ loginPage, page }) => {
     await loginPage.login(credentials.username, credentials.password);
     await expect(page).toHaveURL(/inventory\.html/);
