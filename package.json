@@ -1,0 +1,14 @@
+{
+  "name": "playwright-login-search",
+  "version": "1.0.0",
+  "description": "Playwright (JavaScript) project: log in and search for a title",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "report": "playwright show-report"
+  },
+  "license": "ISC",
+  "devDependencies": {
+    "@playwright/test": "^1.65.2"
+  }
+}
