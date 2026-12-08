@@ -1,6 +1,8 @@
 const base = require('@playwright/test');
 const { LoginPage } = require('../pages/LoginPage');
 const { InventoryPage } = require('../pages/InventoryPage');
+const { CartPage } = require('../pages/CartPage');
+const { CheckoutPage } = require('../pages/CheckoutPage');
 
 const test = base.test.extend({
   loginPage: async ({ page }, use) => {
@@ -11,6 +13,14 @@ const test = base.test.extend({
 
   inventoryPage: async ({ page }, use) => {
     await use(new InventoryPage(page));
+  },
+
+  cartPage: async ({ page }, use) => {
+    await use(new CartPage(page));
+  },
+
+  checkoutPage: async ({ page }, use) => {
+    await use(new CheckoutPage(page));
   },
 
   // Already logged in: the session comes from storageState (see tests/auth.setup.js).
