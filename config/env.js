@@ -4,6 +4,5 @@ module.exports = {
     username: process.env.APP_USER || 'standard_user',
     password: process.env.APP_PASS || 'secret_sauce',
   },
-  searchTitle: process.env.SEARCH_TITLE || 'Backpack',
-  missingTitle: 'NoSuchProduct123',
+  product: process.env.PRODUCT || 'Sauce Labs Backpack',
 };
