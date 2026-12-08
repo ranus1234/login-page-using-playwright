@@ -6,10 +6,15 @@ class LoginPage {
     this.password = page.getByTestId('password');
     this.loginButton = page.getByTestId('login-button');
     this.error = page.getByTestId('error');
+    this.errorButton = page.getByTestId('error-button');
   }
 
   async goto() {
     await this.page.goto('/');
+  }
+
+  async dismissError() {
+    await this.errorButton.click();
   }
 
   /**

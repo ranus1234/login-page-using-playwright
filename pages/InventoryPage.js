@@ -17,6 +17,7 @@ class InventoryPage {
     this.names = page.getByTestId('inventory-item-name');
     this.prices = page.getByTestId('inventory-item-price');
     this.sortDropdown = page.getByTestId('product-sort-container');
+    this.activeSortOption = page.getByTestId('active-option');
     this.cartBadge = page.getByTestId('shopping-cart-badge');
   }
 
